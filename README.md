@@ -1009,3 +1009,67 @@ Enjoyed creating this project? Dive deeper into our PRO courses for a richer lea
 <a href="https://www.jsmastery.pro/ultimate-next-course" target="_blank">
 <img src="https://i.ibb.co/804sPK6/Image-720.png" alt="Project Banner">
 </a>
+
+# Mini ChatGPT (Local, Free)
+
+A minimal ChatGPT-style app that runs locally with Flask (backend) and plain HTML/CSS/JS (frontend). It uses a free Hugging Face model (default: `google/flan-t5-small`) via `transformers` to generate responses. No paid APIs.
+
+## Features
+- Chat UI: type a question, click send, see user and AI bubbles
+- Free, local model (you can switch models via an env var)
+- Simple, beginner-friendly code
+
+## Requirements
+- Python 3.10–3.12 is recommended
+- Internet connection on first run to download the model
+
+## Setup
+```bash
+# 1) Create and activate a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
+# 2) Install dependencies
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 3) (Optional) Pick a different model, e.g. flan-t5-base
+# export MODEL_NAME=google/flan-t5-base
+
+# 4) Run the app
+python app.py
+# Open http://localhost:5000
+```
+
+## Notes
+- First run may take a few minutes to download the model weights.
+- If `torch` install fails on your platform, try the CPU wheels:
+  ```bash
+  pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio
+  ```
+  Or try a different Python version (3.10–3.12).
+
+## Project Structure
+- `app.py`: Flask server and `/api/chat` endpoint
+- `templates/index.html`: Chat page
+- `static/styles.css`: Styles
+- `static/app.js`: Frontend logic
+- `requirements.txt`: Python dependencies
+
+## Change the Model
+Set the `MODEL_NAME` environment variable before running `app.py`.
+Examples:
+- `google/flan-t5-small` (default, fast and light)
+- `google/flan-t5-base` (better quality, slower)
+
+```bash
+export MODEL_NAME=google/flan-t5-base
+python app.py
+```
+
+## How it works
+- The server loads a `text2text-generation` pipeline.
+- The browser sends your message to `/api/chat`.
+- The model generates a response, which is shown as an AI message bubble.
+
+Enjoy experimenting! 🎉
